@@ -1,0 +1,22 @@
+.DS_Store
+# datasets
+data/*.json
+data/sessions/*.json
+
+# spark outputs
+spark/cleaned/
+spark/output/
+
+# visualization outputs
+visualization/output/
+
+# spark internal files
+*.crc
+_SUCCESS
+
+# python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store

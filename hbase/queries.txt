@@ -1,0 +1,42 @@
+// Create user_sessions table
+create 'user_sessions','session_info','device','geo','activity'
+
+// Create product_metrics table
+create 'product_metrics','metrics'
+
+// Get ALL sessions for a specific user
+
+scan 'user_sessions', {STARTROW => 'user_000042', ENDROW => 'user_000042~'}
+
+// Get ONLY latest sessions for a user
+
+scan 'user_sessions', {
+  STARTROW => 'user_000042',
+  ENDROW => 'user_000042~',
+  LIMIT => 5
+}
+
+// Get a specific user session
+
+get 'user_sessions', 'user_000042_9999999999999'
+
+// Get ALL product metrics for a product (time series)
+
+scan 'product_metrics', {
+  STARTROW => 'prod_00123',
+  ENDROW => 'prod_00123~'
+}
+// Get product data for a specific day
+
+get 'product_metrics', 'prod_00000#2026-03-23'
+// Show only specific column family (session info only)
+
+scan 'user_sessions', { COLUMNS => 'cf:session' }
+// Filter sessions by conversion status
+
+scan 'user_sessions', {
+  FILTER => "SingleColumnValueFilter('cf:session','conversion_status',=,'binary:converted')"
+}
+// Get only recent 10 rows
+
+scan 'user_sessions', { LIMIT => 3 }
