@@ -1,0 +1,36 @@
+version: "3.9"
+services:
+  mongodb:
+    image: mongo:8
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  zookeeper:
+    image: zookeeper:3.9
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      - ZOO_4LW_COMMANDS_WHITELIST=ruok,stat,mntr,conf,isro
+
+  hbase:
+    image: dajobe/hbase
+    container_name: hbase
+    platform: linux/amd64
+    depends_on:
+      - zookeeper
+    environment:
+      - HBASE_MANAGES_ZK=false
+      - HBASE_ZOOKEEPER_QUORUM=zookeeper
+      - HBASE_ZOOKEEPER_PROPERTY_CLIENT_PORT=2181
+    ports:
+      - "16010:16010"
+      - "16000:16000"
+      - "16020:16020"
+      - "9090:9090"
+
+volumes:
+  mongodb_data:
