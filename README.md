@@ -81,9 +81,10 @@ project/
 ### Analytics Performed
 
 * Product recommendation analysis
-* Cohort analysis
-* Revenue analysis
-* Customer segmentation
+* Funnel conversion analysis
+* Cohort analysis (Spark SQL)
+* Revenue analysis (Spark SQL)
+* Customer segmentation (Spark SQL)
 
 ---
 
@@ -123,16 +124,16 @@ pip install pyspark pandas matplotlib pymongo happybase faker
 ### Generate Dataset
 
 ```bash
-python dataset_generator.py
+python data/dataset_generator.py
 ```
 
 ### Run Spark Jobs
 
 ```bash
-spark-submit clean_data.py
-spark-submit product_recommendations.py
-spark-submit cohort_analysis.py
-spark-submit clv_analysis.py
+python spark/clean_data.py
+python spark/product_recommendations.py
+python spark/funnel_conversion_analytics.py
+python spark/spark_sql_analytics.py
 ```
 
 ## Key Business Insights
@@ -141,12 +142,3 @@ spark-submit clv_analysis.py
 * Some products are frequently purchased together, creating cross-selling opportunities.
 * Revenue differs significantly across product categories.
 * The largest drop-off in the customer journey occurs between cart and purchase.
-
----
-
-## Author
-
-**Ugizwenayo Divine**
-
-Master's Student in Big data
-Big Data Analytics Project
